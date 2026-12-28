@@ -1,6 +1,6 @@
 const fs = require('fs');
 const path = require('path');
-const archiver = require('archiver');
+const AdmZip = require('adm-zip');
 
 function formatBytes(bytes) {
   if (!bytes) return '0 B';
@@ -170,28 +170,20 @@ async function createZipBundle(outputDir, results, reportPath) {
   const timestamp = new Date().toISOString().replace(/[:.]/g, '-').slice(0, 19);
   const zipPath = path.join(outputDir, `StockRender-Batch-${timestamp}.zip`);
 
-  return new Promise((resolve, reject) => {
-    const output = fs.createWriteStream(zipPath);
-    const archive = archiver('zip', { zlib: { level: 6 } });
-
-    output.on('close', () => resolve({ zipPath, sizeBytes: archive.pointer() }));
-    archive.on('error', (err) => reject(err));
-
-    archive.pipe(output);
-
-    for (const item of results) {
-      if (item.status === 'done' && fs.existsSync(item.outputMp4Path)) {
-        archive.file(item.outputMp4Path, { name: path.basename(item.outputMp4Path) });
-      }
+  const zip = new AdmZip();
+  for (const item of results) {
+    if (item.status === 'done' && fs.existsSync(item.outputMp4Path)) {
+      zip.addLocalFile(item.outputMp4Path);
     }
+  }
+  if (reportPath && fs.existsSync(reportPath)) {
+    zip.addLocalFile(reportPath);
+  }
+  zip.addFile('manifest.json', Buffer.from(JSON.stringify(results, null, 2), 'utf8'));
+  zip.writeZip(zipPath);
 
-    if (reportPath && fs.existsSync(reportPath)) {
-      archive.file(reportPath, { name: path.basename(reportPath) });
-    }
-
-    archive.append(JSON.stringify(results, null, 2), { name: 'manifest.json' });
-    archive.finalize();
-  });
+  const stat = fs.statSync(zipPath);
+  return { zipPath, sizeBytes: stat.size };
 }
 
 function escapeHtml(str) {
