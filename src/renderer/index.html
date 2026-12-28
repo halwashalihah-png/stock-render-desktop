@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StockRender 4K Studio</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="logo-badge">4K</div>
+        <div>
+          <h1>StockRender 4K Studio</h1>
+          <p class="subtitle">Batch HTML / ZIP → MP4 (Adobe Stock 4K+ 60fps) • HTML Report • ZIP Bundle</p>
+        </div>
+      </div>
+      <div id="complianceBadge" class="compliance-pill ok">
+        Adobe Stock 4K 60fps Ready
+      </div>
+    </header>
+
+    <main class="workspace">
+      <!-- Left Panel: Input Queue -->
+      <section class="panel queue-panel">
+        <div class="panel-header">
+          <h2>1. Batch Input Queue (HTML / ZIP)</h2>
+          <div class="btn-group">
+            <button id="btnAddFiles" class="btn btn-secondary">+ Files (HTML/ZIP)</button>
+            <button id="btnAddFolder" class="btn btn-secondary">+ Folder</button>
+            <button id="btnClearQueue" class="btn btn-ghost">Clear</button>
+          </div>
+        </div>
+
+        <div id="dropZone" class="drop-zone">
+          <div class="drop-icon">📦</div>
+          <p><strong>Drag & Drop</strong> <code>.html</code> or <code>.zip</code> files here</p>
+          <span>Supports single HTML, multi-HTML folders, or ZIP archives with assets</span>
+        </div>
+
+        <ul id="queueList" class="queue-list"></ul>
+      </section>
+
+      <!-- Right Panel: Render Settings -->
+      <section class="panel settings-panel">
+        <div class="panel-header">
+          <h2>2. Adobe Stock Output Settings</h2>
+        </div>
+
+        <div class="form-grid">
+          <div class="field full">
+            <label for="aspectPreset">Aspect Ratio & 4K+ Resolution Preset</label>
+            <select id="aspectPreset"></select>
+          </div>
+
+          <div class="field">
+            <label for="widthInput">Width (px)</label>
+            <input id="widthInput" type="number" min="64" step="2" value="3840" />
+          </div>
+
+          <div class="field">
+            <label for="heightInput">Height (px)</label>
+            <input id="heightInput" type="number" min="64" step="2" value="2160" />
+          </div>
+
+          <div class="field">
+            <label for="fpsInput">Frame Rate (fps)</label>
+            <input id="fpsInput" type="number" min="24" max="120" value="60" />
+          </div>
+
+          <div class="field">
+            <label for="durationInput">Duration (seconds)</label>
+            <input id="durationInput" type="number" min="1" max="300" step="0.5" value="5" />
+          </div>
+
+          <div class="field full">
+            <label for="qualityPreset">Encoding Quality (H.264 High@L5.2, yuv420p, CFR)</label>
+            <select id="qualityPreset"></select>
+          </div>
+
+          <div class="field full">
+            <label for="outputDirInput">Output Folder</label>
+            <div class="path-row">
+              <input id="outputDirInput" type="text" readonly />
+              <button id="btnSelectOutput" class="btn btn-secondary">Browse…</button>
+            </div>
+          </div>
+
+          <div class="field full checkboxes">
+            <label class="checkbox-row">
+              <input id="exportHtmlCheck" type="checkbox" checked />
+              <span>Generate HTML Gallery & Compliance Report (<code>render-report.html</code>)</span>
+            </label>
+            <label class="checkbox-row">
+              <input id="exportZipCheck" type="checkbox" checked />
+              <span>Create Portable ZIP Bundle (<code>StockRender-Batch-*.zip</code>)</span>
+            </label>
+          </div>
+        </div>
+
+        <div id="validationWarning" class="warning-box hidden"></div>
+
+        <div class="progress-card">
+          <div class="progress-top">
+            <span id="progressLabel">Ready to render</span>
+            <span id="progressStats">0%</span>
+          </div>
+          <div class="progress-track">
+            <div id="progressBar" class="progress-fill" style="width: 0%"></div>
+          </div>
+        </div>
+
+        <div class="action-bar">
+          <button id="btnStartRender" class="btn btn-primary">▶ Start Batch Render</button>
+          <button id="btnCancelRender" class="btn btn-danger hidden">■ Cancel</button>
+        </div>
+
+        <div id="postActions" class="post-actions hidden">
+          <button id="btnOpenFolder" class="btn btn-secondary">📂 Open Output Folder</button>
+          <button id="btnOpenReport" class="btn btn-secondary hidden">🌐 Open HTML Report</button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

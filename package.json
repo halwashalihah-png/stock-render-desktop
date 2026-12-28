@@ -1,0 +1,67 @@
+{
+  "name": "stock-render-desktop",
+  "version": "1.0.0",
+  "description": "Portable Desktop Batch Renderer for HTML & ZIP to Adobe Stock 4K 60fps MP4, HTML Report, and ZIP",
+  "main": "src/main/main.js",
+  "scripts": {
+    "start": "electron .",
+    "prepare:win-ffmpeg": "node scripts/prepare-win-ffmpeg.js",
+    "build:win": "node scripts/prepare-win-ffmpeg.js && electron-builder --win portable --x64",
+    "build:linux": "electron-builder --linux AppImage --x64"
+  },
+  "keywords": [
+    "adobe-stock",
+    "4k",
+    "60fps",
+    "html-to-mp4",
+    "batch-renderer",
+    "electron"
+  ],
+  "author": "StockRender Studio",
+  "license": "MIT",
+  "dependencies": {
+    "adm-zip": "^0.5.16",
+    "archiver": "^7.0.1",
+    "ffmpeg-static": "^5.2.0"
+  },
+  "devDependencies": {
+    "electron": "^33.2.1",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "com.stockrender.desktop",
+    "productName": "StockRender 4K Studio",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "src/**/*",
+      "package.json",
+      "node_modules/**/*",
+      "!node_modules/ffmpeg-static/ffmpeg"
+    ],
+    "extraResources": [
+      {
+        "from": "resources/ffmpeg",
+        "to": "ffmpeg",
+        "filter": ["**/*"]
+      }
+    ],
+    "win": {
+      "signAndEditExecutable": false,
+      "target": [
+        {
+          "target": "portable",
+          "arch": ["x64"]
+        }
+      ],
+      "artifactName": "StockRender-4K-Studio-Portable-${version}.exe"
+    },
+    "portable": {
+      "artifactName": "StockRender-4K-Studio-Portable-${version}.exe"
+    },
+    "linux": {
+      "target": ["AppImage"]
+    }
+  }
+}
